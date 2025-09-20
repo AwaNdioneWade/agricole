@@ -1,0 +1,64 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 col-md-6" style="height: 658px; position: relative;">
+            <img src="assets/images/bg.jpg" alt="Caisse" class="w-100 h-100" style="object-fit: cover;">
+            <div class="overlay-text">
+                <h2>Téléchargez l'application Ma Banque</h2>
+                <p>
+                    Chacun d'entre vous gère différemment ses besoins bancaires.<br>
+                    Seul ou accompagné, au Crédit Agricole, vous aurez toujours le choix entre vous adresser à un conseiller ou utiliser l'application Ma Banque.
+                </p>
+                <button class="btn">Découvrez les grandes fonctionnalités</button>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 form-search-caisse">
+            <div class="form-search-caisse-content">
+                <p>Accéder à l’espace dédié de votre caisse régionale</p>
+                 <form (ngSubmit)="onSubmit($event)">
+                     <label for="caisse">Saisir un code postal</label>
+                     <div class="input-container">
+                         <input type="text" id="caisse" name="caisse" placeholder="Exemple 75000 pour Paris" [value]="inputValue" (input)="onInputChange($event)">
+                         <span class="clear-icon" (click)="clearInput()">×</span>
+                     </div>
+                     <button type="button" (click)="onSubmit($event)">Rechercher une caisse régionale</button>
+                     <div class="validation-message" *ngIf="validationMessage">{{ validationMessage }}</div>
+                 </form>
+                 
+                 <div class="separator">
+                     <div class="separator-line"></div>
+                     <span class="separator-text">Ou</span>
+                     <div class="separator-line"></div>
+                 </div>
+                 
+                 <form>
+                     <label for="caisse-select">Choisir une caisse régionale</label>
+                     <div class="custom-select-container">
+                         <div class="custom-select" (click)="toggleDropdown()" [class.open]="isDropdownOpen">
+                             <span class="selected-value">{{ selectedValue ? getSelectedLabel() : 'Choisissez une caisse régionale' }}</span>
+                             <span class="dropdown-arrow">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.0006L7.75732 10.758L9.17154 9.34375L12 12.1722L14.8284 9.34375L16.2426 10.758L12 15.0006Z"></path></svg>
+                             </span>
+                         </div>
+                         <div class="custom-dropdown" [class.open]="isDropdownOpen">
+                             <div class="dropdown-options">
+                                 <div class="option" 
+                                      *ngFor="let option of caisseOptions" 
+                                      (click)="selectOption(option.value, option.label)"
+                                      [class.selected]="selectedValue === option.value">
+                                     {{ option.label }}
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour caisse-regionale -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <app-caisse-regionale (closeModal)="closeModal()"></app-caisse-regionale>
+    </div>
+</div>

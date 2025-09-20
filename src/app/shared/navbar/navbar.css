@@ -1,0 +1,414 @@
+/* Styles personnalisés pour la navbar Crédit Agricole - Logo sur toute la hauteur */
+
+
+/* Navbar principale */
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0 !important;
+  margin: 0 !important;
+  padding-top: 0.75rem !important;
+  min-height: 80px;
+}
+
+/* Logo qui occupe toute la hauteur */
+.navbar-brand {
+  background-color: red;
+}
+
+/* Logo responsive */
+.logoPart img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+/* Contenu principal avec deux parties */
+.navbar .d-flex.flex-column {
+  min-height: 80px;
+}
+
+/* Partie supérieure - Actions à droite */
+.navbar .d-flex.flex-column > div:first-child {
+  flex: 1;
+  display: flex;
+}
+
+/* Partie inférieure - Menu principal */
+.navbar .d-flex.flex-column > div:last-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Couleurs personnalisées du Crédit Agricole */
+:root {
+  --ca-green: #007461;
+  --ca-green-dark: #007461;
+  --ca-text: #2c3e50;
+}
+
+/* Logo et branding - Utilise Bootstrap */
+.navbar-brand {
+  font-size: 1rem;
+}
+
+/* Dropdown "Vous êtes un particulier" - Style exact de l'image */
+.dropdown-toggle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333 !important;
+  border: 1px solid #ddd !important;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 200px;
+  text-align: left;
+  position: relative;
+}
+
+.dropdown-toggle:hover {
+  background-color: #f8f9fa;
+  color: #333 !important;
+  border-color: #bbb !important;
+}
+
+.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 116, 97, 0.25);
+  background-color: white;
+  border-color: var(--ca-green) !important;
+}
+
+.dropdown-toggle::after {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0;
+  vertical-align: middle;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+.dropdown-menu {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0;
+  margin-top: 2px;
+  min-width: 200px;
+  width: 100%;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #007461;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: flex-start;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #007461;
+}
+
+.dropdown-item i {
+  width: 16px;
+  text-align: center;
+  color: #007461;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.linkIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.linkIcon i {
+  width: 16px;
+  text-align: center;
+  color: #007461;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+/* Menu de navigation - Utilise Bootstrap */
+.navbar-nav .nav-link {
+  color: var(--ca-text) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--ca-green) !important;
+}
+
+/* Actions à droite - Utilise Bootstrap */
+.navbar .d-flex a {
+  color: var(--ca-text);
+}
+
+.navbar .d-flex a:hover {
+  color: var(--ca-green) !important;
+}
+
+/* Boutons - Utilise Bootstrap avec couleurs personnalisées */
+.btn-outline-success {
+  border-color: var(--ca-green);
+  color: var(--ca-green);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--ca-green);
+  border-color: var(--ca-green);
+}
+
+.btn-success {
+  background-color: var(--ca-green);
+  border-color: var(--ca-green);
+}
+
+.btn-success:hover {
+  background-color: var(--ca-green-dark);
+  border-color: var(--ca-green-dark);
+}
+
+/* Icône de recherche - Utilise Bootstrap */
+.fa-search:hover {
+  color: var(--ca-green) !important;
+}
+
+.topPart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bottomPart {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  background-color: #f6f7f9;
+}
+
+
+
+/* Styles pour le menu mobile */
+.mobile-hamburger {
+  border: none;
+  background: none;
+  padding: 8px;
+  margin-right: 10px;
+}
+
+.mobile-hamburger .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833, 37, 41, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.mobile-menu-section {
+  margin-bottom: 25px;
+}
+
+.mobile-menu-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.mobile-menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-item:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+
+.mobile-menu-item span {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+}
+
+.mobile-menu-item i {
+  color: #666;
+  font-size: 14px;
+}
+
+.mobile-actions a {
+  font-size: 16px;
+  color: #333 !important;
+  text-decoration: none;
+  padding: 10px 0;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.mobile-actions a:hover {
+  color: var(--ca-green) !important;
+}
+
+.mobile-actions a:hover .mobile-action-text {
+  color: var(--ca-green) !important;
+}
+
+.mobile-actions i {
+  color: var(--ca-green);
+  width: 20px;
+  font-size: 18px;
+}
+
+.mobile-action-text {
+  font-size: 12px;
+  color: #333;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Masquer le menu offcanvas sur desktop */
+.offcanvas {
+  display: none;
+}
+
+/* Responsive design */
+@media (max-width: 991.98px) {
+  /* Masquer le menu principal sur tablette */
+  .bottomPart {
+    display: none !important;
+  }
+  
+  /* Ajuster la partie supérieure */
+  .topPart {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* Réduire la largeur du dropdown */
+  .dropdown-toggle {
+    min-width: 150px;
+    font-size: 13px;
+  }
+  
+  .dropdown-menu {
+    min-width: 150px;
+  }
+  
+  /* Ajuster les boutons */
+  .btn-outline-success,
+  .btn-success {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  /* Masquer certains liens sur tablette */
+  .navbar .d-flex a:not(.fa-search) {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Afficher le menu offcanvas sur mobile */
+  .offcanvas {
+    display: block;
+  }
+  
+  /* Layout mobile - nouvelle structure */
+  .navbar .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+  }
+  
+  /* Logo centré */
+  .logoPart {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    max-height: 60px;
+  }
+  
+  .logoPart img {
+    height: 50px;
+    width: auto;
+  }
+  
+  /* Masquer le contenu desktop */
+  .col-11 {
+    display: none !important;
+  }
+  
+  /* Actions mobiles à droite */
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .mobile-actions a {
+    font-size: 18px;
+    color: #333 !important;
+    transition: color 0.3s ease;
+  }
+  
+  .mobile-actions a:hover {
+    color: var(--ca-green) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Très petits écrans */
+  .navbar {
+    min-height: auto;
+    padding: 5px !important;
+  }
+  
+  .logoPart {
+    max-height: 50px;
+    padding: 5px 10px;
+  }
+  
+  .logoPart img {
+    height: 40px;
+    width: auto;
+  }
+  
+  .dropdown-toggle {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  
+  .btn-outline-success,
+  .btn-success {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+}

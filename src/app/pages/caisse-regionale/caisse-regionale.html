@@ -1,0 +1,130 @@
+<div class="caisse-regionale-modal">
+    <!-- Header avec logo et bouton fermer - sur toute la largeur -->
+    <div class="modal-header">
+        <div class="header-logo">
+            <img src="/assets/images/logo-modal.svg" alt="Crédit Agricole" class="logo-image">
+        </div>
+        <div class="header-close">
+            <button class="close-button" (click)="onCloseModal()">×</button>
+        </div>
+    </div>
+    
+    <div class="modal-container">
+        <!-- Colonne gauche - Carousel d'images -->
+        <div class="left-section">
+            <div class="image-carousel">
+                <div class="carousel-container">
+                    <div class="carousel-slides" [style.transform]="'translateX(' + (currentSlide * -33.333) + '%)'">
+                        <div class="slide" *ngFor="let image of images; let i = index">
+                            <img [src]="image.src" [alt]="image.alt" class="carousel-image">
+                            <!-- Overlay avec contenu promotionnel -->
+                            <div class="carousel-overlay">
+                                <div class="promo-box">
+                                    <h2 class="promo-title">MOZAÏC BLACK 10-17 ANS</h2>
+                                    <p class="promo-offer">Carte gratuite et 80€ offerts jusqu'au 04/10/2025</p>
+                                    <p class="promo-conditions">Offre soumise à conditions pour toute nouvelle ouverture d'un compte et d'une carte Mozaïc Black par un prospect. Voir détail et conditions</p>
+                                    <button class="promo-button">EN SAVOIR PLUS</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Indicateurs de navigation -->
+                    <div class="carousel-indicators">
+                        <button 
+                            *ngFor="let image of images; let i = index" 
+                            class="indicator" 
+                            [class.active]="i === currentSlide"
+                            (click)="goToSlide(i)">
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Colonne droite - Formulaire de connexion -->
+        <div class="right-section">
+            <div class="form-content">
+                <p style="font-size: 31px; font-weight: 700; line-height: 36px; color: #19212D; margin-bottom: 30px;">Accéder à l’espace dédié de votre caisse régionale</p>
+                <div class="d-flex content-container">
+                    <div>
+                        <!-- Section Identifiant -->
+                        <div class="section">
+                            <h3>IDENTIFIANT</h3>
+                            <div class="input-group">
+                                <label for="identifiant">Saisissez votre identifiant à 11 chiffres</label>
+                                <div class="input-container">
+                                    <input type="text" id="identifiant" placeholder="Exemple 98652706859" maxlength="11">
+                                </div>
+                                <button class="secondary-button" disabled>ENTRER MON CODE PERSONNEL</button>
+                            </div>
+                        </div>
+        
+                        <!-- Section Ma Banque App -->
+                        <div class="section">
+                            <button class="primary-button">Je télécharge Ma Banque</button>
+                            <p class="app-description">Tout ça, c'est possible grâce à l'appli MA BANQUE !</p>
+                            <div class="app-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-list"></i>
+                                    <span>Bloquer ou débloquer temporairement ma carte</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-search"></i>
+                                    <span>Visualiser mes prélèvements à venir</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Simuler mon Crédit Conso</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Section Besoin d'aide -->
+                        <div class="section">
+                            <h3 class="help-title">
+                                <i class="fas fa-headset"></i>
+                                BESOIN D'AIDE ?
+                            </h3>
+                            <a href="#" class="help-link">Consultez nos tutos en ligne</a>
+                        </div>
+        
+                        <!-- Section Vigilance -->
+                        <div class="section vigilance-section">
+                            <div class="vigilance-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h3>VIGILANCE</h3>
+                            </div>
+                            <p class="vigilance-message">Ne communiquez jamais <span class="vigilance-message-bold">vos codes personnels par téléphone ou e-mail.</span> En cas d'appel téléphonique douteux, raccrochez et prenez contact avec votre conseiller habituel.</p>
+                            <div class="vigilance-links">
+                                <a href="#" class="vigilance-link">Découvrez les risques liés aux fraudes par téléphone</a>
+                                <a href="#" class="vigilance-link">Découvrez le guide de prévention et de lutte contre les arnaques</a>
+                            </div>
+                            <div class="security-advice">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Nos conseils de sécurité</span>
+                            </div>
+                        </div>
+        
+                        <!-- Section Se connecter -->
+                        <div class="section">
+                            <h3>SE CONNECTER</h3>
+                            <div class="connect-links">
+                                <div class="connect-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <a href="#" class="connect-link"><span class="connect-link-bold">Perdu / Oublié ? - </span>cliquez pour obtenir un nouveau code</a>
+                                </div>
+                                <div class="connect-item">
+                                    <i class="fas fa-assistive-listening-systems"></i>
+                                    <a href="#" class="connect-link">Accès personnes sourdes et malentendantes</a>
+                                </div>
+                            </div>
+                        </div>        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

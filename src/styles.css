@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Bootstrap est maintenant chargé via angular.json */
+
+/* Variables CSS personnalisées du Crédit Agricole */
+:root {
+  --ca-green: #27ae60;
+  --ca-green-dark: #219a52;
+  --ca-text: #2c3e50;
+}
+
+/* Styles globaux - Utilise Bootstrap */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ca-text);
+}
